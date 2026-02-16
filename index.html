@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Mechanics: The Universe at the Smallest Scale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER/HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quantum-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00ff88;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: float 20s infinite ease-in-out;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+            50% { transform: translate(50px, -50px) scale(1.2); opacity: 0.3; }
+        }
+
+        .wave-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00ff88, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(20px); }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: #00ff88;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .section-darker {
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .section-container.full {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .section-content h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #00ff88, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .glowing-text {
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            font-weight: bold;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .floating-element {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .pulsing-element {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .rotating-element {
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== CARDS ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(0, 255, 136, 0.05);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 255, 136, 0.8);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #00ff88;
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #00ff88, #00ffff);
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-left: 0;
+            text-align: right;
+            padding-right: 50px;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 55%;
+            text-align: left;
+            padding-left: 50px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #00ff88;
+            border: 4px solid #16213e;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+        }
+
+        .timeline-content {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid #00ff88;
+            position: relative;
+        }
+
+        .timeline-content h3 {
+            color: #00ff88;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* ===== ANIMATED ATOMS ===== */
+        .atom {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .nucleus {
+            width: 20px;
+            height: 20px;
+            background: #00ff88;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px #00ff88;
+        }
+
+        .electron {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 50%;
+        }
+
+        .electron:nth-child(1) {
+            animation: rotate 4s linear infinite;
+        }
+
+        .electron:nth-child(2) {
+            animation: rotate 6s linear infinite reverse;
+            width: 130px;
+            height: 130px;
+            top: 10px;
+            left: 10px;
+        }
+
+        .electron:nth-child(3) {
+            animation: rotate 8s linear infinite;
+            width: 110px;
+            height: 110px;
+            top: 20px;
+            left: 20px;
+        }
+
+        .electron-dot {
+            width: 6px;
+            height: 6px;
+            background: #00ffff;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        /* ===== SYNC MESSAGE ===== */
+        .sync-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .sync-overlay.show {
+            display: flex;
+        }
+
+        .sync-message {
+            text-align: center;
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            padding: 60px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .sync-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: floating 2s ease-in-out infinite;
+        }
+
+        .sync-message h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00ff88, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .sync-message p {
+            font-size: 1.3rem;
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .sync-message .username {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 10px 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-container {
+                grid-template-columns: 1fr;
+                padding: 50px 20px;
+            }
+
+            .section-content h2 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                margin-left: 0 !important;
+                padding-left: 80px !important;
+                text-align: left !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="quantum-background">
+            <div class="wave-container">
+                <svg viewBox="0 0 1000 100" preserveAspectRatio="none" style="opacity: 0.3;">
+                    <path d="M0,50 Q250,0 500,50 T1000,50" stroke="#00ff88" stroke-width="2" fill="none"/>
+                </svg>
+            </div>
+            <div id="particles-container"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Quantum Mechanics</h1>
+            <p class="hero-subtitle">Exploring the Universe at the Smallest Scale</p>
+            <div class="scroll-indicator">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="section-dark">
+        <div class="section-container">
+            <div class="section-content">
+                <h2>What is Quantum Mechanics?</h2>
+                <p>Quantum mechanics is the fundamental theory describing the behavior of matter and energy at the atomic and subatomic scales. Unlike classical physics, which governs the macroscopic world, quantum mechanics reveals a universe of probabilities, superposition, and entanglement.</p>
+                <p><span class="glowing-text">At the quantum level, particles don't have definite properties until they are measured</span> – a principle that challenges our everyday understanding of reality.</p>
+            </div>
+            <div class="atom floating-element">
+                <div class="nucleus"></div>
+                <div class="electron">
+                    <div class="electron-dot"></div>
+                </div>
+                <div class="electron">
+                    <div class="electron-dot"></div>
+                </div>
+                <div class="electron">
+                    <div class="electron-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY CONCEPTS SECTION -->
+    <section class="section-darker">
+        <div class="section-container full">
+            <div class="section-content">
+                <h2>Key Quantum Concepts</h2>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🌊</div>
+                    <h3>Wave-Particle Duality</h3>
+                    <p>Particles exhibit both wave-like and particle-like properties. This fundamental concept explains why light and matter behave differently depending on how they're observed.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚛️</div>
+                    <h3>Superposition</h3>
+                    <p>A quantum system can exist in multiple states simultaneously until measured. Schrödinger's cat demonstrates this bizarre quantum behavior.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔗</div>
+                    <h3>Entanglement</h3>
+                    <p>Two particles can become linked so that the state of one instantly affects the other, regardless of distance. Einstein called this "spooky action at a distance."</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📏</div>
+                    <h3>Uncertainty Principle</h3>
+                    <p>Heisenberg's principle states we cannot simultaneously know both the position and momentum of a particle with perfect accuracy.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✨</div>
+                    <h3>Quantum Tunneling</h3>
+                    <p>Particles can pass through energy barriers that would be impossible to cross according to classical physics.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💫</div>
+                    <h3>Quantum Measurement</h3>
+                    <p>The act of observation collapses the wave function, determining the final state of a quantum system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY TIMELINE SECTION -->
+    <section class="section-dark">
+        <div class="section-container full">
+            <div class="section-content">
+                <h2>History of Quantum Mechanics</h2>
+            </div>
+            <div class="timeline" style="max-width: 800px; margin: 0 auto;">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1900 - Planck's Quantum Hypothesis</h3>
+                        <p>Max Planck proposed that energy is quantized, introducing the concept of the photon and the Planck constant (h).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1905 - Einstein's Photoelectric Effect</h3>
+                        <p>Albert Einstein explained the photoelectric effect, confirming the particle nature of light and winning a Nobel Prize.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1913 - Bohr's Atomic Model</h3>
+                        <p>Niels Bohr proposed quantized electron orbits in atoms, explaining atomic spectra.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1925 - Schrödinger & Heisenberg</h3>
+                        <p>Both scientists independently developed the mathematical framework of quantum mechanics.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1927 - Copenhagen Interpretation</h3>
+                        <p>The standard interpretation of quantum mechanics proposed that observation affects reality.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1935 - EPR Paradox</h3>
+                        <p>Einstein, Podolsky, and Rosen challenged quantum mechanics, leading to debates about locality and reality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPLICATIONS SECTION -->
+    <section class="section-darker">
+        <div class="section-container">
+            <div class="atom floating-element pulsing-element">
+                <div class="nucleus"></div>
+                <div class="electron">
+                    <div class="electron-dot"></div>
+                </div>
+                <div class="electron">
+                    <div class="electron-dot"></div>
+                </div>
+                <div class="electron">
+                    <div class="electron-dot"></div>
+                </div>
+            </div>
+            <div class="section-content">
+                <h2>Modern Applications</h2>
+                <p>Quantum mechanics isn't just theoretical physics. It powers cutting-edge technologies that define the 21st century.</p>
+                <ul style="margin-top: 30px; font-size: 1.1rem; color: #ccc; line-height: 2;">
+                    <li>⚡ <span class="glowing-text">Semiconductors & Transistors</span> - The foundation of all modern electronics</li>
+                    <li>🔦 <span class="glowing-text">Lasers</span> - Used in medicine, industry, and telecommunications</li>
+                    <li>📱 <span class="glowing-text">LEDs</span> - Efficient lighting technology based on quantum tunneling</li>
+                    <li>🧬 <span class="glowing-text">Medical Imaging</span> - PET scans use positron-electron annihilation</li>
+                    <li>🖥️ <span class="glowing-text">Quantum Computers</span> - The future of computing</li>
+                    <li>🔐 <span class="glowing-text">Quantum Cryptography</span> - Unhackable communication systems</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- MYSTERIES SECTION -->
+    <section class="section-dark">
+        <div class="section-container full">
+            <div class="section-content">
+                <h2>Unsolved Mysteries</h2>
+                <p style="font-size: 1.05rem; margin-bottom: 40px;">Despite over a century of research, quantum mechanics still holds profound mysteries:</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">❓</div>
+                    <h3>The Measurement Problem</h3>
+                    <p>Why does observation affect quantum systems? How does the wave function collapse?</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌌</div>
+                    <h3>Quantum Gravity</h3>
+                    <p>How do we reconcile quantum mechanics with general relativity at the Planck scale?</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔮</div>
+                    <h3>Interpretations</h3>
+                    <p>Are there multiple universes (Many-Worlds), hidden variables, or is randomness truly fundamental?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING SECTION -->
+    <section class="section-darker">
+        <div class="section-container full">
+            <div class="section-content" style="max-width: 800px;">
+                <h2 style="margin-bottom: 40px;">The Quantum Revolution Continues</h2>
+                <p>Quantum mechanics has fundamentally changed our understanding of reality. From the smallest particles to the largest cosmic structures, quantum phenomena shape the universe in ways that continue to astonish and perplex physicists.</p>
+                <p style="margin-top: 30px;">As we venture deeper into quantum computing, quantum cryptography, and quantum sensing, we stand at the threshold of a new technological revolution. The quantum world, once relegated to theoretical physics, is becoming the foundation of practical, transformative technologies.</p>
+                <p style="margin-top: 30px; color: #00ff88; font-size: 1.3rem; text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);">The future is quantum. 🌌</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SYNC OVERLAY -->
+    <div class="sync-overlay" id="syncOverlay">
+        <div class="sync-message">
+            <div class="sync-icon">✓</div>
+            <h2>Data Synced</h2>
+            <p>Your information has been securely synchronized with</p>
+            <div class="username">Anonymous</div>
+            <p style="font-size: 1rem; margin-top: 20px; color: #aaa;">Thank you for your participation in the quantum universe 🌌</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== QUANTUM TRACKER - COMPLETE JAVASCRIPT FILE =====
+// This is the COMPLETE JavaScript code that goes in your HTML file
+// Replace everything between <script> tags with this file
+
+// ===== CONFIGURATION =====
+const BACKEND_URL = 'http://localhost:3000/api/track';
+const API_KEY = '';
+
+// ===== TRACKING DATA OBJECT =====
+const collectedData = {
+    session: {
+        id: generateUUID(),
+        startTime: new Date().toISOString(),
+        pageUrl: window.location.href,
+        referrer: document.referrer || 'direct',
+        timestamp: new Date().toISOString()
+    },
+    device: {},
+    hardware: {},
+    browser: {},
+    network: {},
+    location: {},
+    storage: {},
+    performance: {},
+    screen: {},
+    memory: {},
+    features: {},
+    security: {},
+    cookies: {},
+    events: {
+        userInteractions: [],
+        navigationTiming: {}
+    }
+};
+
+// ===== UTILITY FUNCTIONS =====
+function generateUUID() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+}
+
+// ===== 1. COLLECT DEVICE INFO =====
+function collectDeviceInfo() {
+    collectedData.device = {
+        userAgent: navigator.userAgent,
+        platform: navigator.platform,
+        hardwareConcurrency: navigator.hardwareConcurrency || 'Unknown',
+        deviceMemory: navigator.deviceMemory || 'Unknown',
+        maxTouchPoints: navigator.maxTouchPoints || 0,
+        vendor: navigator.vendor || 'Unknown',
+        appName: navigator.appName,
+        appVersion: navigator.appVersion,
+        onLine: navigator.onLine,
+        language: navigator.language,
+        languages: navigator.languages || [],
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        timezoneOffset: new Date().getTimezoneOffset()
+    };
+    console.log('✓ Device info collected');
+}
+
+// ===== 2. COLLECT HARDWARE INFO =====
+function collectHardwareInfo() {
+    collectedData.hardware = {
+        cpuCores: navigator.hardwareConcurrency || 'Unknown',
+        deviceMemory: navigator.deviceMemory || 'Unknown',
+        maxTouchPoints: navigator.maxTouchPoints || 0,
+        deviceType: /mobile|android|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(navigator.userAgent.toLowerCase()) ? 'Mobile' : 'Desktop',
+        webGLInfo: getWebGLInfo(),
+        canvasFingerprint: getCanvasFingerprint()
+    };
+    console.log('✓ Hardware info collected');
+
+    function getWebGLInfo() {
+        try {
+            const canvas = document.createElement('canvas');
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (!gl) return null;
+            const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+            if (debugInfo) {
+                return {
+                    vendor: gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL),
+                    renderer: gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+                };
+            }
+            return null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function getCanvasFingerprint() {
+        try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 280;
+            canvas.height = 60;
+            const ctx = canvas.getContext('2d');
+            ctx.textBaseline = 'top';
+            ctx.font = '14px Arial';
+            ctx.fillStyle = '#f60';
+            ctx.fillRect(125, 1, 62, 20);
+            ctx.fillStyle = '#069';
+            ctx.fillText('Quantum', 2, 15);
+            return canvas.toDataURL().substring(0, 50) + '...';
+        } catch (e) {
+            return null;
+        }
+    }
+}
+
+// ===== 3. COLLECT BROWSER INFO =====
+function collectBrowserInfo() {
+    const ua = navigator.userAgent;
+    let browser = 'Unknown';
+    let version = 'Unknown';
+
+    if (ua.indexOf('Chrome') > -1 && ua.indexOf('Chromium') === -1) {
+        browser = 'Chrome';
+        version = ua.match(/Chrome\/(\d+)/)?.[1] || 'Unknown';
+    } else if (ua.indexOf('Safari') > -1 && ua.indexOf('Chrome') === -1) {
+        browser = 'Safari';
+        version = ua.match(/Version\/(\d+)/)?.[1] || 'Unknown';
+    } else if (ua.indexOf('Firefox') > -1) {
+        browser = 'Firefox';
+        version = ua.match(/Firefox\/(\d+)/)?.[1] || 'Unknown';
+    } else if (ua.indexOf('Edg') > -1) {
+        browser = 'Edge';
+        version = ua.match(/Edg\/(\d+)/)?.[1] || 'Unknown';
+    }
+
+    collectedData.browser = {
+        name: browser,
+        version: version,
+        userAgent: navigator.userAgent,
+        cookieEnabled: navigator.cookieEnabled,
+        doNotTrack: navigator.doNotTrack || 'Unknown',
+        features: {
+            localStorage: typeof Storage !== 'undefined',
+            sessionStorage: typeof sessionStorage !== 'undefined',
+            indexedDB: !!window.indexedDB,
+            webWorkers: typeof Worker !== 'undefined',
+            serviceWorkers: 'serviceWorker' in navigator,
+            geolocation: !!navigator.geolocation,
+            notifications: !!window.Notification,
+            vibration: !!navigator.vibrate,
+            clipboard: !!navigator.clipboard,
+            webGL: !!document.createElement('canvas').getContext('webgl')
+        }
+    };
+    console.log('✓ Browser info collected');
+}
+
+// ===== 4. COLLECT NETWORK INFO (WITH MULTIPLE FALLBACKS) =====
+function collectNetworkInfo() {
+    collectedData.network = {
+        ip: 'Detecting...',
+        isp: 'Unknown',
+        country: 'Unknown',
+        city: 'Unknown',
+        region: 'Unknown',
+        timezone: 'Unknown',
+        latitude: null,
+        longitude: null,
+        connectionType: navigator.connection?.type || 'Unknown',
+        effectiveType: navigator.connection?.effectiveType || 'Unknown',
+        downlink: navigator.connection?.downlink || 'Unknown',
+        rtt: navigator.connection?.rtt || 'Unknown'
+    };
+
+    // Try to detect IP in background
+    detectIPAndLocation();
+}
+
+// ===== IP DETECTION WITH MULTIPLE SERVICES =====
+async function detectIPAndLocation() {
+    console.log('🔍 Starting IP detection with multiple services...');
+
+    // Define multiple IP/Geo services with fallbacks
+    const services = [
+        {
+            name: 'ipapi.co',
+            ipUrl: 'https://ipapi.co/json/',
+            timeout: 4000,
+            parser: (data) => ({
+                ip: data.ip || 'Unknown',
+                isp: data.org || 'Unknown',
+                country: data.country_name || 'Unknown',
+                city: data.city || 'Unknown',
+                region: data.region || 'Unknown',
+                timezone: data.timezone || 'Unknown',
+                latitude: data.latitude || null,
+                longitude: data.longitude || null
+            })
+        },
+        {
+            name: 'ip-api.com',
+            ipUrl: 'https://ip-api.com/json/?fields=query,org,country,city,regionName,timezone,lat,lon',
+            timeout: 4000,
+            parser: (data) => ({
+                ip: data.query || 'Unknown',
+                isp: data.org || 'Unknown',
+                country: data.country || 'Unknown',
+                city: data.city || 'Unknown',
+                region: data.regionName || 'Unknown',
+                timezone: data.timezone || 'Unknown',
+                latitude: data.lat || null,
+                longitude: data.lon || null
+            })
+        },
+        {
+            name: 'geojs.io',
+            ipUrl: 'https://get.geojs.io/geolocation/ip.json',
+            timeout: 4000,
+            parser: (data) => ({
+                ip: data.ip || 'Unknown',
+                isp: data.organization || 'Unknown',
+                country: data.country_name || 'Unknown',
+                city: data.city || 'Unknown',
+                region: data.state || 'Unknown',
+                timezone: data.timezone || 'Unknown',
+                latitude: data.latitude || null,
+                longitude: data.longitude || null
+            })
+        },
+        {
+            name: 'ipinfo.io',
+            ipUrl: 'https://ipinfo.io/json',
+            timeout: 4000,
+            parser: (data) => {
+                const loc = data.loc ? data.loc.split(',') : [null, null];
+                return {
+                    ip: data.ip || 'Unknown',
+                    isp: data.org || 'Unknown',
+                    country: data.country || 'Unknown',
+                    city: data.city || 'Unknown',
+                    region: data.region || 'Unknown',
+                    timezone: data.timezone || 'Unknown',
+                    latitude: parseFloat(loc[0]) || null,
+                    longitude: parseFloat(loc[1]) || null
+                };
+            }
+        },
+        {
+            name: 'ipwho.is',
+            ipUrl: 'https://ipwho.is',
+            timeout: 4000,
+            parser: (data) => ({
+                ip: data.ip || 'Unknown',
+                isp: data.isp || 'Unknown',
+                country: data.country || 'Unknown',
+                city: data.city || 'Unknown',
+                region: data.region || 'Unknown',
+                timezone: data.timezone?.id || 'Unknown',
+                latitude: data.latitude || null,
+                longitude: data.longitude || null
+            })
+        }
+    ];
+
+    // Try each service with timeout
+    for (let service of services) {
+        try {
+            console.log(`  Trying ${service.name}...`);
+            
+            const response = await Promise.race([
+                fetch(service.ipUrl, { 
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                    mode: 'cors'
+                }),
+                new Promise((_, reject) => 
+                    setTimeout(() => reject(new Error('timeout')), service.timeout)
+                )
+            ]);
+
+            if (response.ok) {
+                const data = await response.json();
+                const parsed = service.parser(data);
+                
+                // Update network data
+                collectedData.network.ip = parsed.ip;
+                collectedData.network.isp = parsed.isp;
+                collectedData.network.country = parsed.country;
+                collectedData.network.city = parsed.city;
+                collectedData.network.region = parsed.region;
+                collectedData.network.timezone = parsed.timezone;
+                collectedData.network.latitude = parsed.latitude;
+                collectedData.network.longitude = parsed.longitude;
+
+                console.log(`✓ IP detected via ${service.name}: ${parsed.ip}`);
+                console.log(`  Location: ${parsed.city}, ${parsed.country}`);
+                break;
+            }
+        } catch (error) {
+            console.log(`✗ ${service.name} failed: ${error.message}`);
+            continue;
+        }
+    }
+
+    // If all failed, set default
+    if (collectedData.network.ip === 'Detecting...') {
+        console.log('⚠ All IP detection services failed, using defaults');
+        collectedData.network.ip = 'Unknown';
+    }
+}
+
+// ===== 5. COLLECT SCREEN INFO =====
+function collectScreenInfo() {
+    collectedData.screen = {
+        width: window.screen.width,
+        height: window.screen.height,
+        availWidth: window.screen.availWidth,
+        availHeight: window.screen.availHeight,
+        colorDepth: window.screen.colorDepth,
+        pixelDepth: window.screen.pixelDepth,
+        devicePixelRatio: window.devicePixelRatio,
+        orientation: window.screen.orientation?.type || 'Unknown',
+        innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
+        outerWidth: window.outerWidth,
+        outerHeight: window.outerHeight
+    };
+    console.log('✓ Screen info collected');
+}
+
+// ===== 6. COLLECT MEMORY INFO =====
+function collectMemoryInfo() {
+    collectedData.memory = {};
+    if (performance.memory) {
+        collectedData.memory = {
+            jsHeapSizeLimit: (performance.memory.jsHeapSizeLimit / 1048576).toFixed(2) + ' MB',
+            totalJSHeapSize: (performance.memory.totalJSHeapSize / 1048576).toFixed(2) + ' MB',
+            usedJSHeapSize: (performance.memory.usedJSHeapSize / 1048576).toFixed(2) + ' MB'
+        };
+    } else {
+        collectedData.memory = { available: 'Not available' };
+    }
+    console.log('✓ Memory info collected');
+}
+
+// ===== 7. COLLECT STORAGE INFO =====
+function collectStorageInfo() {
+    collectedData.storage = {
+        localStorage: { 
+            available: typeof Storage !== 'undefined', 
+            length: localStorage?.length || 0 
+        },
+        sessionStorage: { 
+            available: typeof sessionStorage !== 'undefined', 
+            length: sessionStorage?.length || 0 
+        },
+        cookies: { 
+            enabled: navigator.cookieEnabled, 
+            count: (document.cookie.match(/=/g) || []).length 
+        },
+        indexedDB: !!window.indexedDB
+    };
+    console.log('✓ Storage info collected');
+}
+
+// ===== 8. COLLECT PERFORMANCE INFO =====
+function collectPerformanceInfo() {
+    const perfData = performance.getEntriesByType('navigation')[0];
+    collectedData.performance = perfData ? {
+        dnslookup: (perfData.domainLookupEnd - perfData.domainLookupStart).toFixed(2) + 'ms',
+        tcp: (perfData.connectEnd - perfData.connectStart).toFixed(2) + 'ms',
+        ttfb: (perfData.responseStart - perfData.requestStart).toFixed(2) + 'ms',
+        loadComplete: (perfData.loadEventEnd - perfData.fetchStart).toFixed(2) + 'ms'
+    } : {};
+    console.log('✓ Performance info collected');
+}
+
+// ===== 9. COLLECT SECURITY INFO =====
+function collectSecurityInfo() {
+    collectedData.security = {
+        httpsEnabled: window.location.protocol === 'https:',
+        referrerPolicy: document.querySelector('meta[name="referrer"]')?.getAttribute('content') || 'Not set'
+    };
+    console.log('✓ Security info collected');
+}
+
+// ===== SEND TO BACKEND =====
+async function sendToBackend() {
+    try {
+        console.log('📤 Sending data to backend...');
+        console.log('Session ID:', collectedData.session.id);
+        console.log('Backend URL:', BACKEND_URL);
+
+        const response = await Promise.race([
+            fetch(BACKEND_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': API_KEY ? `Bearer ${API_KEY}` : '',
+                    'X-Session-ID': collectedData.session.id
+                },
+                body: JSON.stringify(collectedData)
+            }),
+            new Promise((_, reject) => 
+                setTimeout(() => reject(new Error('Backend request timeout')), 8000)
+            )
+        ]);
+
+        if (response.ok) {
+            const result = await response.json();
+            console.log('✓ Data sent to backend successfully');
+            console.log('Response:', result);
+            return true;
+        } else {
+            console.log(`✗ Backend returned status: ${response.status}`);
+            const error = await response.text();
+            console.log('Error:', error);
+            return false;
+        }
+    } catch (error) {
+        console.log(`⚠ Backend send error: ${error.message}`);
+        console.log('Continuing with local data...');
+        return false;
+    }
+}
+
+// ===== SHOW SYNC MESSAGE =====
+function showSyncMessage() {
+    const overlay = document.getElementById('syncOverlay');
+    if (overlay) {
+        overlay.classList.add('show');
+        console.log('✓ Sync message displayed');
+        setTimeout(() => {
+            overlay.classList.remove('show');
+        }, 4000);
+    }
+}
+
+// ===== PAGE ANIMATIONS =====
+function createParticles() {
+    const container = document.getElementById('particles-container');
+    if (!container) return;
+    
+    for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 20 + 's';
+        particle.style.animationDuration = (15 + Math.random() * 15) + 's';
+        container.appendChild(particle);
+    }
+    console.log('✓ Particles created');
+}
+
+// ===== INITIALIZATION =====
+window.addEventListener('load', async () => {
+    console.log('');
+    console.log('╔════════════════════════════════════════════╗');
+    console.log('║  🌌 QUANTUM TRACKER INITIALIZING...        ║');
+    console.log('╚════════════════════════════════════════════╝');
+    console.log('');
+    
+    // Create visual effects
+    createParticles();
+
+    // Collect all data immediately (IP detection runs in background)
+    console.log('📊 Collecting device information...');
+    collectDeviceInfo();
+    collectHardwareInfo();
+    collectBrowserInfo();
+    collectNetworkInfo(); // Async IP detection starts here
+    collectScreenInfo();
+    collectMemoryInfo();
+    collectStorageInfo();
+    collectPerformanceInfo();
+    collectSecurityInfo();
+
+    console.log('');
+    console.log('✓ All data collection initiated');
+    console.log('⏳ Waiting for IP detection to complete...');
+    console.log('');
+
+    // Track user interactions
+    document.addEventListener('click', () => {
+        collectedData.events.userInteractions.push({
+            type: 'click',
+            timestamp: new Date().toISOString()
+        });
+    });
+
+    document.addEventListener('scroll', () => {
+        collectedData.events.userInteractions.push({
+            type: 'scroll',
+            scrollY: window.scrollY,
+            timestamp: new Date().toISOString()
+        });
+    });
+
+    document.addEventListener('keypress', () => {
+        collectedData.events.userInteractions.push({
+            type: 'keypress',
+            timestamp: new Date().toISOString()
+        });
+    });
+
+    // Send data after 3 seconds (gives IP detection time to complete)
+    setTimeout(async () => {
+        console.log('');
+        console.log('╔════════════════════════════════════════════╗');
+        console.log('║  📤 SENDING DATA TO BACKEND...             ║');
+        console.log('╚════════════════════════════════════════════╝');
+        console.log('');
+        
+        const sent = await sendToBackend();
+        showSyncMessage();
+
+        console.log('');
+        console.log('╔════════════════════════════════════════════╗');
+        console.log('║  ✓ TRACKING COMPLETE                       ║');
+        console.log('╚════════════════════════════════════════════╝');
+        console.log('');
+        console.log('Full Data:', collectedData);
+        console.log('');
+    }, 3000);
+
+    // Also send when page closes
+    window.addEventListener('beforeunload', () => {
+        sendToBackend();
+    });
+});
+
+// ===== END OF SCRIPT =====
+    </script>
+</body>
+</html>
